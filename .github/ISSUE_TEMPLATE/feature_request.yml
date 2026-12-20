@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new input format, CLI option, or rendering improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe your workflow — tracker or dataset, camera type, and what you have to do by hand today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should football-replay do? Add an example command or output if you have one.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Tracker / dataset name (if relevant)
+      placeholder: "e.g. YOLO + ByteTrack, SoccerTrack v6, custom CSV"
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)

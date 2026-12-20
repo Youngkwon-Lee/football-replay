@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in the renderer, the sample, or the docs does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run the bundled sample first if you can, and paste the full error message.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message / log
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12.0"
+    validations:
+      required: true
+  - type: input
+    id: ffmpeg
+    attributes:
+      label: FFmpeg version
+      placeholder: output of `ffmpeg -version | head -1`
+    validations:
+      required: true
+  - type: input
+    id: font
+    attributes:
+      label: Font in use
+      description: The path in REPLAY_FONT, or the default font the script picked.
+  - type: textarea
+    id: video
+    attributes:
+      label: Video and CSV details
+      description: Resolution, fps, frame count, and whether the bundled sample also fails.
+      placeholder: "1920x1080, 30 fps, 900 frames; sample works / sample also fails"
+    validations:
+      required: true
+  - type: textarea
+    id: rows
+    attributes:
+      label: Sample rows (optional)
+      description: A few lines of your tracks.csv header and rows, and the matching calibration.json keys. Do not attach a full match video.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I tried the bundled sample and it fails too (or this happens only with my data).
+          required: true
