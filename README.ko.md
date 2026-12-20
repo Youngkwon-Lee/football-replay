@@ -47,7 +47,7 @@ REPLAY_FONT=/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc python3 footb
 - `team`에는 `white`, `blue`, `ball`을 사용합니다. `left,top,width,height`는 원본 해상도에서 측정한 픽셀 단위의 박스입니다. 사라진 선수의 행은 해당 프레임에서 생략하세요.
 - `pitch_x,pitch_y`에 미터 좌표가 있으면 그대로 씁니다. 값이 비어 있으면 선수 박스 하단 중앙을 필드 평면에 투영합니다. 공은 공중에 뜰 수 있어서 별도 필드 좌표가 있는 프레임에서만 전술 맵에 표시합니다.
 - `sample/calibration.json` 형식으로 원본 해상도, 필드 길이·너비, 좌표가 알려진 경기장 기준점 네 쌍 이상을 입력합니다. 이미지 좌표는 왼쪽 위 기준 픽셀입니다. 필드 좌표의 원점도 전술 맵 왼쪽 위이고, 오른쪽과 아래로 값이 증가합니다. 기준점은 한 직선에 몰리지 않게 경기장에 넓게 분포시킵니다.
-- `crop_width`는 상단에 표시할 원본 픽셀 폭입니다. 화면이 허용하는 범위에서 공을 따라 자릅니다. `team_names`와 `credit`은 각 팀의 표시명과 원본 출처입니다.
+- `team_names`는 `white`, `blue` 두 키가 모두 있어야 하는 범례 표시명입니다. `crop_width`는 상단에 표시할 원본 픽셀 폭으로, 화면이 허용하는 범위에서 공을 따라 자릅니다. `credit`은 오른쪽 아래에 표시할 원본 출처입니다. `crop_width`와 `credit`은 선택입니다.
 
 ## 어떻게 만들었나
 

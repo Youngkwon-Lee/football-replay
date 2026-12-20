@@ -60,12 +60,13 @@ Inputs: a **fixed-frame-rate video**, a **per-frame tracking CSV**, and a **came
 |---|---|
 | `video` | Fixed-frame-rate clip; resolution must equal `video_shape` in the calibration file |
 | `tracks.csv` | Columns `frame,team,track_id,left,top,width,height,pitch_x,pitch_y` |
-| `calibration.json` | `pitch_size_m`, `video_shape`, `camera_points` (≥ 4 non-collinear image↔pitch pairs), optional `crop_width`, `team_names`, `credit` |
+| `calibration.json` | `pitch_size_m`, `video_shape`, `camera_points` (≥ 4 non-collinear image↔pitch pairs), `team_names` (`{"white": "…", "blue": "…"}`); optional `crop_width`, `credit` |
 
 - `frame` starts at 0. `track_id` is unique per team for a player (two digits recommended).
 - `team` is `white`, `blue` or `ball`. `left,top,width,height` are pixel boxes in the original resolution. Omit a player's row on frames where they are missing.
 - If `pitch_x,pitch_y` is present it is used as-is; otherwise the bottom-center of a player's box is projected to the pitch. The ball is drawn on the map only on frames that have field coordinates.
 - Reference points should be spread across the pitch, not on one line. For a pan, tilt, zoom or cut, split the clip into segments and use a calibration per segment.
+- `team_names` must contain both `white` and `blue` (the legend labels). `crop_width` (source-pixel width of the top video crop) and `credit` (shown at the bottom right) are optional.
 
 See `sample/calibration.json` for a complete example with 65 reference points.
 
